@@ -1,0 +1,109 @@
+@startuml
+'https://plantuml.com/object-diagram
+
+object "testDocument: Document" as document
+object "characters: ArrayList<Character>" as characters
+object "propertiesFactory: CharacterPropertiesFactory" as propertiesFactory
+object "flyweights: HashMap<String, CharacterProperties>" as flyweights
+
+package "flyweights" {
+    object "arialBlack16: CharacterProperties" as arialBlack16 {
+        font = "Arial"
+        color = "Black"
+        size = 16
+    }
+    object "arialBlack14: CharacterProperties" as arialBlack14 {
+        font = "Arial"
+        color = "Black"
+        size = 14
+    }
+    object "verdanaBlue18: CharacterProperties" as verdanaBlue18 {
+        font = "Verdana"
+        color = "Blue"
+        size = 18
+    }
+    object "verdanaRed12: CharacterProperties" as verdanaRed12 {
+        font = "Verdana"
+        color = "Red"
+        size = 12
+    }
+    object "calibriBlue99: CharacterProperties" as calibriBlue99 {
+        font = "Calibri"
+        color = "Blue"
+        size = 99
+    }
+}
+
+package "characters" {
+    object "characters[0] : Character" as char0 {
+        char = 'H'
+    }
+    object "characters[1] : Character" as char1 {
+        char = 'e'
+    }
+    object "characters[2] : Character" as char2 {
+        char = 'l'
+    }
+    object "characters[3] : Character" as char3 {
+        char = 'l'
+    }
+    object "characters[4] : Character" as char4 {
+        char = 'o'
+    }
+    object "characters[5] : Character" as char5 {
+        char = 'w'
+    }
+    object "characters[6] : Character" as char6 {
+        char = 'o'
+    }
+    object "characters[7] : Character" as char7 {
+        char = 'r'
+    }
+    object "characters[8] : Character" as char8 {
+        char = 'l'
+    }
+    object "characters[9] : Character" as char9 {
+        char = 'd'
+    }
+    object "characters[10] : Character" as char10 {
+        char = 'C'
+    }
+    object "characters[11] : Character" as char11 {
+        char = 'S'
+    }
+    object "characters[12] : Character" as char12 {
+        char = '5'
+    }
+    object "characters[13] : Character" as char13 {
+        char = '8'
+    }
+    object "characters[14] : Character" as char14 {
+        char = '0'
+    }
+    object "characters[15] : Character" as char15 {
+        char = '0'
+    }
+}
+
+propertiesFactory <-- flyweights
+
+document *-- characters
+document *-- propertiesFactory
+
+char0 o-- calibriBlue99
+char1 o-- arialBlack14
+char2 o-- arialBlack14
+char3 o-- arialBlack14
+char4 o-- arialBlack14
+char5 o-- calibriBlue99
+char6 o-- arialBlack14
+char7 o-- arialBlack14
+char8 o-- arialBlack14
+char9 o-- arialBlack14
+char10 o-- verdanaBlue18
+char11 o-- verdanaBlue18
+char12 o-- verdanaRed12
+char13 o-- verdanaRed12
+char14 o-- verdanaRed12
+char15 o-- verdanaRed12
+@enduml
